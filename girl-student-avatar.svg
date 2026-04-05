@@ -1,0 +1,33 @@
+<svg width="320" height="320" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Girl student portrait">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C81E1E"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="160" cy="160" r="154" fill="url(#bg)"/>
+  <circle cx="160" cy="160" r="146" fill="#1F2937" opacity="0.08"/>
+
+  <ellipse cx="160" cy="226" rx="106" ry="74" fill="url(#shirt)"/>
+  <path d="M88 240 C116 188 204 188 232 240" fill="#F3F4F6"/>
+
+  <circle cx="160" cy="132" r="74" fill="#8B5E3C"/>
+  <path d="M96 126 C106 74 212 74 224 126 L222 154 C206 126 114 126 98 154 Z" fill="#111827"/>
+
+  <circle cx="132" cy="136" r="7" fill="#111827"/>
+  <circle cx="188" cy="136" r="7" fill="#111827"/>
+  <path d="M132 172 C146 186 174 186 188 172" fill="none" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>
+  <path d="M159 142 L153 160 L164 160" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="84" cy="214" r="34" fill="#111827"/>
+  <circle cx="236" cy="214" r="34" fill="#111827"/>
+
+  <path d="M112 214 C124 246 196 246 208 214" fill="#F3F4F6" opacity="0.85"/>
+
+  <circle cx="160" cy="160" r="152" fill="none" stroke="#FCD34D" stroke-width="8"/>
+</svg>

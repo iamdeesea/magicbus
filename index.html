@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Bus India Foundation – OpenClaw Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ─── Sidebar ─── -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img class="brand-icon brand-logo" src="magic-bus-logo.png" alt="Magic Bus logo">
+        <h1>Magic Bus</h1>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+        <a class="nav-item active" data-page="dashboard"><i class="fas fa-house"></i> Overview</a>
+        <a class="nav-item" data-page="livelihood"><i class="fas fa-briefcase"></i> Livelihood</a>
+        <a class="nav-item" data-page="mails"><i class="fas fa-envelope"></i> Mail Centre <span class="badge" id="badge-mails">9</span></a>
+        <a class="nav-item" data-page="messages"><i class="far fa-comment"></i> Messages</a>
+        <a class="nav-item" data-page="finance"><i class="fas fa-indian-rupee-sign"></i> Finance</a>
+
+        <div class="nav-section-label">Datasets</div>
+        <a class="nav-item" data-page="attendance"><i class="fas fa-clipboard-list"></i> Attendance</a>
+        <a class="nav-item" data-page="people"><i class="fas fa-house-user"></i> Family Details</a>
+        <a class="nav-item" data-page="adolescent"><i class="fas fa-book-open"></i> Curriculum</a>
+        <a class="nav-item" data-page="people"><i class="fas fa-users"></i> Staff</a>
+        <a class="nav-item" data-page="students"><i class="fas fa-id-card"></i> Student Profiles</a>
+        <a class="nav-item" data-page="analytics"><i class="fas fa-file-lines"></i> Reports</a>
+        <a class="nav-item" data-page="finance"><i class="fas fa-database"></i> Finance Dataset</a>
+        <a class="nav-item" data-page="settings"><i class="fas fa-gear"></i> Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar">MS</div>
+        <div class="user-info">
+          <div class="name">Matthew Spacie</div>
+          <div class="role">Founder & CEO</div>
+        </div>
+        <button class="btn btn-ghost" style="font-size:14px"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+    </aside>
+
+    <!-- ─── Main Content ─── -->
+    <main class="main-content">
+
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="hamburger"><i class="fas fa-bars"></i></button>
+          <div class="page-title"><span>Magic Bus</span> Dashboard</div>
+          <div class="breadcrumb" id="breadcrumb"><a onclick="navigateTo('dashboard')">Home</a> <i class="fas fa-chevron-right"></i> <span class="current">Dashboard</span></div>
+        </div>
+        <div class="header-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="global-search" placeholder="Search mails, messages, people...  (Ctrl+K)">
+        </div>
+        <div class="header-actions">
+          <button class="header-btn" title="Compose" onclick="openCompose()"><i class="fas fa-pen-to-square"></i></button>
+          <button class="header-btn" title="Notifications" onclick="openNotifications()"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+          <button class="header-btn" title="AI Assistant" onclick="showToast('OpenClaw AI Assistant ready','success')"><i class="fas fa-robot"></i></button>
+          <button class="header-btn" title="Help"><i class="fas fa-question-circle"></i></button>
+        </div>
+      </header>
+
+      <!-- ─── PAGE: Home ─── -->
+      <div class="page-container">
+
+        <div id="page-home" class="page-view active">
+          <section class="ceo-home" id="ceo-home">
+            <div class="ceo-home-topbar">
+              <div class="ceo-home-brand">
+                <img src="magic-bus-logo.png" alt="Magic Bus logo">
+                <span>Magic AI</span>
+              </div>
+              <button class="ceo-signin-btn" onclick="showToast('Signed in as CEO','success')"><i class="far fa-user"></i> Sign In</button>
+            </div>
+
+            <div class="ceo-hero-block">
+              <h1>Welcome to Magic AI</h1>
+              <p>The intelligent guide to Magic Bus programmes.</p>
+            </div>
+
+            <div class="ceo-panel-grid" id="ceo-panel-grid">
+              <article class="ceo-dashboard-panel" onclick="openDashboardPanel('finance', this)">
+                <div class="ceo-panel-head">FINANCE Dashboard Panel</div>
+                <div class="ceo-panel-body">
+                  <h3>Finance Overview</h3>
+                  <p class="ceo-sub">Region budget variance</p>
+                  <div class="ceo-mini-bars">
+                    <span style="height:10%"></span><span style="height:62%"></span><span style="height:22%"></span><span style="height:12%"></span><span class="neg" style="height:54%"></span><span style="height:26%"></span>
+                  </div>
+                  <div class="ceo-stat-line"><b>West Region Allocation:</b> <span id="ceo-fin-alloc">₹1.2Cr</span></div>
+                  <div class="ceo-stat-line"><b>Utilized:</b> <span id="ceo-fin-used">₹0.9Cr</span></div>
+                  <div class="ceo-kpi-gauge"><span>Fund status</span><b>On-Track</b></div>
+                </div>
+              </article>
+
+              <article class="ceo-dashboard-panel" onclick="openDashboardPanel('mails', this)">
+                <div class="ceo-panel-head">MAIL Dashboard Panel</div>
+                <div class="ceo-panel-body">
+                  <h3>Mail Hub activity</h3>
+                  <p class="ceo-sub">Recent sent emails</p>
+                  <ul class="ceo-mail-list" id="ceo-mail-list"></ul>
+                  <div class="ceo-dual-metric">
+                    <div><small>Total drafts</small><b id="ceo-mail-drafts">23</b></div>
+                    <div><small>Unread</small><b id="ceo-mail-unread">9</b></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ceo-dashboard-panel" onclick="openDashboardPanel('messages', this)">
+                <div class="ceo-panel-head">MESSAGES Dashboard Panel</div>
+                <div class="ceo-panel-body">
+                  <h3>Messages Summary</h3>
+                  <p class="ceo-sub">High-priority message threads</p>
+                  <ul class="ceo-message-list" id="ceo-message-list"></ul>
+                  <div class="ceo-dual-metric">
+                    <div><small>Total unread messages</small><b id="ceo-msg-unread">10</b></div>
+                    <div><small>Active channels</small><b id="ceo-msg-channels">6</b></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ceo-dashboard-panel" onclick="openDashboardPanel('livelihood', this)">
+                <div class="ceo-panel-head">LIVELIHOOD Dashboard Panel</div>
+                <div class="ceo-panel-body">
+                  <h3>Livelihood Programs</h3>
+                  <p class="ceo-sub">Skill-training completion rate</p>
+                  <div class="ceo-ring-wrap">
+                    <div class="ceo-ring" style="--pct:75"><span>75%</span></div>
+                    <div class="ceo-ring-legend">
+                      <div><i style="background:#5AAE61"></i> Cohort 200018</div>
+                      <div><i style="background:#D4AF37"></i> Cohort 200013</div>
+                      <div><i style="background:#C94C4C"></i> Cohort 200017</div>
+                      <div><i style="background:#3B82F6"></i> Cohort 20001</div>
+                    </div>
+                  </div>
+                  <div class="ceo-stat-line"><b>Student placement metrics</b> <span id="ceo-place-rate">75% placed rate</span></div>
+                </div>
+              </article>
+
+              <article class="ceo-dashboard-panel" onclick="openDashboardPanel('adolescent', this)">
+                <div class="ceo-panel-head">ADOLESCENT Dashboard Panel</div>
+                <div class="ceo-panel-body">
+                  <h3>Adolescent Education Metrics</h3>
+                  <p class="ceo-sub">Overall student attendance</p>
+                  <div class="ceo-attendance-line">
+                    <div class="ceo-attendance-meter"><span id="ceo-attendance-pct" style="width:88%"></span></div>
+                    <div><b>88%</b><small>Present</small></div>
+                  </div>
+                  <p class="ceo-sub" style="margin-top:10px">Subject performance breakdown</p>
+                  <div class="ceo-subject-bars">
+                    <div><span>Math</span><i style="height:58%"></i></div>
+                    <div><span>Science</span><i style="height:72%"></i></div>
+                    <div><span>English</span><i style="height:47%"></i></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="ceo-home-footer">
+              <div class="ceo-user-pill"><i class="fas fa-user-circle"></i> Jaswant Rastogi</div>
+              <div class="ceo-powered">Powered by Magic AI | <span id="ceo-home-date"></span></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ─── PAGE: Dashboard ─── -->
+        <div id="page-dashboard" class="page-view">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon mail-icon"><i class="fas fa-envelope"></i></div>
+              <div class="stat-info"><h3 id="stat-total-mails">0</h3><p>Total Emails</p><div class="trend up"><i class="fas fa-arrow-up"></i> 14% this month</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon alert-icon"><i class="fas fa-envelope-open"></i></div>
+              <div class="stat-info"><h3 id="stat-unread-mails">0</h3><p>Unread Emails</p><div class="trend down"><i class="fas fa-arrow-down"></i> 5% fewer</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon msg-icon"><i class="fas fa-comments"></i></div>
+              <div class="stat-info"><h3 id="stat-total-msgs">0</h3><p>Total Messages</p><div class="trend up"><i class="fas fa-arrow-up"></i> 22% this month</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon star-icon"><i class="fas fa-comment-dots"></i></div>
+              <div class="stat-info"><h3 id="stat-unread-msgs">0</h3><p>Unread Messages</p></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon people-icon"><i class="fas fa-users"></i></div>
+              <div class="stat-info"><h3 id="stat-people">0</h3><p>Team Members</p><div class="trend up"><i class="fas fa-arrow-up"></i> 44% women</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+              <div class="stat-info"><h3 id="stat-urgent">0</h3><p>Urgent Items</p><div class="trend down"><i class="fas fa-arrow-down"></i> Needs attention</div></div>
+            </div>
+          </div>
+
+          <!-- Charts + Recent Mails -->
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-chart-bar"></i> Emails by Department</h2>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container"><canvas id="chart-dept-bar"></canvas></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-chart-pie"></i> Email Categories</h2>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container"><canvas id="chart-cat-donut"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-inbox"></i> Recent Emails</h2>
+                <button class="btn btn-sm btn-secondary" onclick="navigateTo('mails')">View All <i class="fas fa-arrow-right"></i></button>
+              </div>
+              <div class="panel-body">
+                <div class="mail-list" id="recent-mails"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-stream"></i> Activity Feed</h2>
+              </div>
+              <div class="panel-body">
+                <div class="activity-feed" id="activity-feed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Mails ─── -->
+        <div id="page-mails" class="page-view">
+          <div class="panel" style="height: calc(100vh - 132px);">
+            <div class="panel-tabs">
+              <button class="panel-tab active" data-filter="all" onclick="setMailFilter('all')">All Mail</button>
+              <button class="panel-tab" data-filter="unread" onclick="setMailFilter('unread')">Unread</button>
+              <button class="panel-tab" data-filter="starred" onclick="setMailFilter('starred')">Starred</button>
+              <button class="panel-tab" data-filter="urgent" onclick="setMailFilter('urgent')">Urgent</button>
+              <button class="panel-tab" data-filter="board" onclick="setMailFilter('board')">Board</button>
+            </div>
+            <div class="mail-toolbar">
+              <button class="btn btn-sm btn-ghost"><i class="fas fa-check-square"></i></button>
+              <button class="btn btn-sm btn-ghost"><i class="fas fa-archive"></i></button>
+              <button class="btn btn-sm btn-ghost"><i class="fas fa-trash"></i></button>
+              <button class="btn btn-sm btn-ghost"><i class="fas fa-tag"></i></button>
+              <span style="flex:1"></span>
+              <span style="font-size:11px;color:var(--gray-400)" id="mail-count">40 conversations</span>
+              <button class="btn btn-sm btn-ghost"><i class="fas fa-chevron-left"></i></button>
+              <button class="btn btn-sm btn-ghost"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div style="display:flex;height:calc(100% - 90px)">
+              <div style="width:45%;border-right:1px solid var(--yellow-200);overflow:hidden">
+                <div class="mail-list" id="mail-list-container" style="max-height:100%"></div>
+              </div>
+              <div style="width:55%;overflow:hidden" id="mail-detail-pane"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Attendance ─── -->
+        <div id="page-attendance" class="page-view">
+          <div class="attendance-hero">
+            <div class="attendance-hero-kicker">Attendance Records View | Powered by Magic Bus AI</div>
+            <h2>Detailed Attendance Records: <span>Students, Staff & Tutors</span></h2>
+          </div>
+
+          <div class="panel" style="margin-bottom:16px">
+            <div class="panel-body padded">
+              <div class="attendance-filters">
+                <div class="attendance-filter">
+                  <label>Filter by Batch</label>
+                  <select id="attendance-batch-filter" onchange="setAttendanceFilter('batch', this.value)">
+                    <option value="all">All Batches</option>
+                    <option value="Batch A">Batch A</option>
+                    <option value="Batch B">Batch B</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Tutors">Tutors</option>
+                  </select>
+                </div>
+                <div class="attendance-filter">
+                  <label>Filter by Session Date</label>
+                  <select id="attendance-date-filter" onchange="setAttendanceFilter('date', this.value)">
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="quarter">This Quarter</option>
+                    <option value="all">All Time</option>
+                  </select>
+                </div>
+                <div class="attendance-filter">
+                  <label>Filter by Session Type</label>
+                  <select id="attendance-type-filter" onchange="setAttendanceFilter('type', this.value)">
+                    <option value="all">All Sessions</option>
+                    <option value="classroom">Classroom</option>
+                    <option value="lab">Lab</option>
+                    <option value="mentor">Mentor Session</option>
+                    <option value="staff">Staff Review</option>
+                  </select>
+                </div>
+                <div class="attendance-filter attendance-filter-wide">
+                  <label>Search for Student / Staff / Tutor</label>
+                  <div class="attendance-search-wrap">
+                    <select id="attendance-role-filter" onchange="setAttendanceFilter('role', this.value)">
+                      <option value="all">All Roles</option>
+                      <option value="student">Student</option>
+                      <option value="staff">Staff</option>
+                      <option value="tutor">Tutor</option>
+                    </select>
+                    <input id="attendance-search" type="text" placeholder="Search student name or ID" oninput="setAttendanceFilter('query', this.value)">
+                    <button class="btn btn-secondary" onclick="showToast('Attendance report download started','success')"><i class="fas fa-download"></i> Download Report</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid attendance-metrics-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#D1FAE5;color:#059669"><i class="fas fa-user-check"></i></div>
+              <div class="stat-info"><h3 id="attendance-kpi-average">0%</h3><p>Average Attendance</p><div class="trend up">Across filtered records</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#FEE2E2;color:#DC2626"><i class="fas fa-triangle-exclamation"></i></div>
+              <div class="stat-info"><h3 id="attendance-kpi-risk">0</h3><p>At-Risk Records</p><div class="trend down">Below 75% attendance</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#DBEAFE;color:#2563EB"><i class="fas fa-hand-holding-medical"></i></div>
+              <div class="stat-info"><h3 id="attendance-kpi-interventions">0</h3><p>Interventions Needed</p><div class="trend up">Requires follow-up</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#FEF3C7;color:#B45309"><i class="fas fa-star"></i></div>
+              <div class="stat-info"><h3 id="attendance-kpi-high">0</h3><p>High Performers</p><div class="trend up">95%+ attendance</div></div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:16px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-gauge-high"></i> Overall Attendance Rate (Term-to-Date)</h2></div>
+              <div class="panel-body padded attendance-gauge-card">
+                <div class="chart-container small" style="height:180px"><canvas id="attendance-gauge-chart"></canvas></div>
+                <div class="attendance-gauge-meta">Goal: 90%</div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 id="attendance-top-list-a-title"><i class="fas fa-user-graduate"></i> Top Student Attendance (Batch A)</h2></div>
+              <div class="panel-body padded"><div id="attendance-top-batch-a" class="attendance-top-list"></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 id="attendance-top-list-b-title"><i class="fas fa-user-graduate"></i> Top Student Attendance (Batch B)</h2></div>
+              <div class="panel-body padded"><div id="attendance-top-batch-b" class="attendance-top-list"></div></div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:16px">
+            <div class="panel">
+              <div class="panel-header"><h2 id="attendance-trend-title"><i class="fas fa-chart-line"></i> Attendance Trend</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:230px"><canvas id="attendance-trend-chart"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 id="attendance-role-chart-title"><i class="fas fa-chart-bar"></i> Role-wise Attendance</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:230px"><canvas id="attendance-role-chart"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-pie"></i> Session Status Split</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:230px"><canvas id="attendance-status-chart"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:16px">
+            <div class="panel">
+              <div class="panel-header"><h2 id="attendance-primary-distribution-title"><i class="fas fa-chart-pie"></i> Student Attendance Distribution</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:230px"><canvas id="attendance-student-pie-chart"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 id="attendance-secondary-distribution-title"><i class="fas fa-chart-pie"></i> Tutor Attendance Distribution</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:230px"><canvas id="attendance-tutor-pie-chart"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-list-ol"></i> Least Attendance Records</h2></div>
+              <div class="panel-body padded"><div id="attendance-least-list" class="attendance-top-list"></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px">
+            <div class="panel">
+              <div class="panel-header"><h2 id="attendance-comparison-title"><i class="fas fa-layer-group"></i> Batch & Role Comparison</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:240px"><canvas id="attendance-batch-chart"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-heart-pulse"></i> Intervention & Attendance Status</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:240px"><canvas id="attendance-intervention-chart"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h2><i class="fas fa-table"></i> Attendance Record Register</h2></div>
+            <div class="panel-body">
+              <div id="attendance-records-table"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Messages ─── -->
+        <div id="page-messages" class="page-view">
+          <div class="grid-2-1">
+            <div class="panel" style="height:calc(100vh - 132px)">
+              <div class="panel-header">
+                <h2><i class="fas fa-comments"></i> Message Stream</h2>
+                <div style="display:flex;gap:6px">
+                  <select onchange="setMessageFilter(this.value)" style="padding:4px 8px;border:1px solid var(--yellow-200);border-radius:6px;font-size:11px">
+                    <option value="all">All Channels</option>
+                    <option value="#general">#general</option>
+                    <option value="#programmes">#programmes</option>
+                    <option value="#field-ops">#field-ops</option>
+                    <option value="#leadership">#leadership</option>
+                    <option value="#hr">#hr</option>
+                    <option value="#finance">#finance</option>
+                    <option value="#tech">#tech</option>
+                  </select>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="mail-list" id="msg-list-container" style="max-height:calc(100vh - 220px)"></div>
+              </div>
+            </div>
+            <div>
+              <div class="panel">
+                <div class="panel-header"><h2><i class="fas fa-hashtag"></i> Channel Stats</h2></div>
+                <div class="panel-body padded" id="msg-channel-stats"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2><i class="fas fa-robot"></i> AI Message Digest</h2></div>
+                <div class="panel-body padded">
+                  <div class="ai-summary" style="margin-bottom:0">
+                    <div class="ai-summary-title"><i class="fas fa-magic"></i> Today's Summary</div>
+                    <div class="ai-summary-text">
+                      <strong>Key highlights:</strong> 18 messages across 7 channels today. Most active: #field-ops (6 messages) and #programmes (4 messages). 
+                      Key topics: Bihar field visit logistics, Q4 report review, and training module completion. 3 messages flagged as requiring your response.
+                    </div>
+                    <div class="ai-summary-chips">
+                      <span class="ai-chip">Field Visit</span>
+                      <span class="ai-chip">Q4 Report</span>
+                      <span class="ai-chip">Training</span>
+                      <span class="ai-chip">Budget</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2><i class="fas fa-fire"></i> Trending Topics</h2></div>
+                <div class="panel-body padded">
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+                      <span style="font-weight:600">Impact Assessment</span>
+                      <div style="flex:1;margin:0 10px;height:6px;background:var(--yellow-100);border-radius:3px;overflow:hidden">
+                        <div style="width:85%;height:100%;background:var(--orange-500);border-radius:3px"></div>
+                      </div>
+                      <span style="color:var(--gray-400)">85%</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+                      <span style="font-weight:600">Board Meeting</span>
+                      <div style="flex:1;margin:0 10px;height:6px;background:var(--yellow-100);border-radius:3px;overflow:hidden">
+                        <div style="width:72%;height:100%;background:var(--blue-500);border-radius:3px"></div>
+                      </div>
+                      <span style="color:var(--gray-400)">72%</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+                      <span style="font-weight:600">CSR Partnerships</span>
+                      <div style="flex:1;margin:0 10px;height:6px;background:var(--yellow-100);border-radius:3px;overflow:hidden">
+                        <div style="width:65%;height:100%;background:var(--green-500);border-radius:3px"></div>
+                      </div>
+                      <span style="color:var(--gray-400)">65%</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+                      <span style="font-weight:600">Field Operations</span>
+                      <div style="flex:1;margin:0 10px;height:6px;background:var(--yellow-100);border-radius:3px;overflow:hidden">
+                        <div style="width:58%;height:100%;background:var(--purple-500);border-radius:3px"></div>
+                      </div>
+                      <span style="color:var(--gray-400)">58%</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+                      <span style="font-weight:600">Budget & Finance</span>
+                      <div style="flex:1;margin:0 10px;height:6px;background:var(--yellow-100);border-radius:3px;overflow:hidden">
+                        <div style="width:45%;height:100%;background:var(--red-500);border-radius:3px"></div>
+                      </div>
+                      <span style="color:var(--gray-400)">45%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Analytics ─── -->
+        <div id="page-analytics" class="page-view">
+          <div class="stats-grid" id="analytics-kpis"></div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-line"></i> Communication Volume Trend</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-volume-line"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-face-smile"></i> Sentiment Analysis</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-sentiment"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-ranking-star"></i> Top Communicators</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:320px"><canvas id="chart-top-communicators"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-clock"></i> Response Time Distribution</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:320px"><canvas id="chart-response-time"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-sitemap"></i> Department Interaction Map</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:320px"><canvas id="chart-dept-radar"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-fire"></i> Weekly Activity Heatmap</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:320px"><canvas id="chart-heatmap-bubble"></canvas></div></div>
+            </div>
+          </div>
+
+          <!-- ─── AI Advanced Analytics Section ─── -->
+          <div class="ai-section-divider">
+            <span><i class="fas fa-brain"></i> AI-Powered Advanced Analytics</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-crystal-ball"></i> AI Email Volume Forecast</h2><span class="ai-badge"><i class="fas fa-microchip"></i> Predictive</span></div>
+              <div class="panel-body"><div class="chart-container" style="height:300px"><canvas id="chart-ai-forecast"></canvas></div></div>
+            </div>
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-layer-group"></i> Topic Trends (Stacked)</h2><span class="ai-badge"><i class="fas fa-microchip"></i> NLP</span></div>
+              <div class="panel-body"><div class="chart-container" style="height:300px"><canvas id="chart-topic-trends"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-circle-nodes"></i> Communication Flow</h2><span class="ai-badge"><i class="fas fa-microchip"></i> Network</span></div>
+              <div class="panel-body"><div class="chart-container" style="height:340px"><canvas id="chart-comm-flow"></canvas></div></div>
+            </div>
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-bullseye"></i> AI Priority Matrix</h2><span class="ai-badge"><i class="fas fa-microchip"></i> ML</span></div>
+              <div class="panel-body"><div class="chart-container" style="height:340px"><canvas id="chart-priority-matrix"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-gauge-high"></i> Response Trend & SLA</h2><span class="ai-badge"><i class="fas fa-microchip"></i> Tracking</span></div>
+              <div class="panel-body"><div class="chart-container" style="height:300px"><canvas id="chart-response-trend"></canvas></div></div>
+            </div>
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-medal"></i> Engagement Scores</h2><span class="ai-badge"><i class="fas fa-microchip"></i> AI Score</span></div>
+              <div class="panel-body"><div class="chart-container" style="height:300px"><canvas id="chart-engagement-scores"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-table-cells"></i> Dept Cross-Talk Heatmap</h2><span class="ai-badge"><i class="fas fa-microchip"></i> Matrix</span></div>
+              <div class="panel-body" id="dept-heatmap"></div>
+            </div>
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-filter"></i> Email Processing Funnel</h2><span class="ai-badge"><i class="fas fa-microchip"></i> Pipeline</span></div>
+              <div class="panel-body" id="email-funnel" style="padding:16px"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-triangle-exclamation"></i> AI Anomaly Detection</h2><span class="ai-badge"><i class="fas fa-microchip"></i> Outlier</span></div>
+              <div class="panel-body"><div class="chart-container" style="height:300px"><canvas id="chart-anomaly"></canvas></div></div>
+            </div>
+            <div class="panel ai-glow-panel">
+              <div class="panel-header"><h2><i class="fas fa-cloud"></i> AI Topic Cloud</h2><span class="ai-badge"><i class="fas fa-microchip"></i> NLP</span></div>
+              <div class="panel-body" id="ai-wordcloud" style="min-height:280px"></div>
+            </div>
+          </div>
+
+          <div class="panel ai-glow-panel" style="margin-bottom:20px">
+            <div class="panel-header"><h2><i class="fas fa-map-location-dot"></i> Geographic Communication Distribution</h2><span class="ai-badge"><i class="fas fa-microchip"></i> Regional</span></div>
+            <div class="panel-body" id="geo-distribution" style="padding:16px"></div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: People ─── -->
+        <div id="page-people" class="page-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-users"></i> Team & Board Directory</h2>
+              <div style="display:flex;gap:8px">
+                <input type="text" placeholder="Search people..." style="padding:6px 10px;border:1px solid var(--yellow-200);border-radius:6px;font-size:12px" oninput="filterPeople(this.value)">
+                <button class="btn btn-sm btn-primary" onclick="showToast('Export initiated','success')"><i class="fas fa-download"></i> Export</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="people-grid" id="people-grid-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Workspace ─── -->
+        <div id="page-workspace" class="page-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-columns"></i> Workspace Task Board</h2>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm btn-primary" onclick="addNewTask()"><i class="fas fa-plus"></i> Add Task</button>
+                <button class="btn btn-sm btn-secondary"><i class="fas fa-filter"></i> Filter</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="workspace-board" id="workspace-board"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Settings ─── -->
+        <div id="page-settings" class="page-view">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-sliders-h"></i> Workspace Preferences</h2></div>
+              <div class="panel-body padded">
+                <div class="settings-section">
+                  <h3>AI & Automation</h3>
+                  <div class="settings-row">
+                    <div class="settings-label">Auto-summarize incoming emails<small>Use OpenClaw AI to generate summaries</small></div>
+                    <div class="toggle on"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Smart categorization<small>Automatically tag and categorize emails</small></div>
+                    <div class="toggle on"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Sentiment analysis<small>Detect tone and urgency in communications</small></div>
+                    <div class="toggle on"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Auto-create tasks from emails<small>Identify action items and create workspace tasks</small></div>
+                    <div class="toggle"></div>
+                  </div>
+                </div>
+                <div class="settings-section">
+                  <h3>Notifications</h3>
+                  <div class="settings-row">
+                    <div class="settings-label">Desktop notifications<small>Show alerts for new mail and messages</small></div>
+                    <div class="toggle on"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Daily digest email<small>Receive a summary of all activities</small></div>
+                    <div class="toggle on"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Sound alerts<small>Play sound for urgent messages</small></div>
+                    <div class="toggle"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-palette"></i> Appearance & Customization</h2></div>
+              <div class="panel-body padded">
+                <div class="settings-section">
+                  <h3>Theme</h3>
+                  <div class="settings-row">
+                    <div class="settings-label">Light Yellow theme<small>Magic Bus branded workspace theme</small></div>
+                    <div class="toggle on"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Compact view<small>Reduce spacing for more content density</small></div>
+                    <div class="toggle"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Show email previews<small>Display first line of email body in list</small></div>
+                    <div class="toggle on"></div>
+                  </div>
+                </div>
+                <div class="settings-section">
+                  <h3>Data & Privacy</h3>
+                  <div class="settings-row">
+                    <div class="settings-label">Data retention<small>How long to keep processed summaries</small></div>
+                    <select style="padding:4px 8px;border:1px solid var(--yellow-200);border-radius:6px;font-size:12px">
+                      <option>90 days</option>
+                      <option>180 days</option>
+                      <option selected>1 year</option>
+                      <option>Forever</option>
+                    </select>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-label">Export workspace data<small>Download all mails, messages, and tasks</small></div>
+                    <button class="btn btn-sm btn-secondary" onclick="showToast('Export started. Check downloads.','success')"><i class="fas fa-download"></i> Export</button>
+                  </div>
+                </div>
+                <div class="settings-section">
+                  <h3>Organization Info</h3>
+                  <div style="padding:16px;background:var(--yellow-50);border-radius:8px;border:1px solid var(--yellow-200)">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                      <div style="width:48px;height:48px;background:var(--orange-500);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800">MB</div>
+                      <div>
+                        <div style="font-size:15px;font-weight:700">Magic Bus India Foundation</div>
+                        <div style="font-size:11px;color:var(--gray-400)">Founded 1999 • Mumbai, India</div>
+                      </div>
+                    </div>
+                    <div style="font-size:12px;color:var(--gray-600);line-height:1.6">
+                      <strong>Mission:</strong> To equip vulnerable young people with life skills that enable them to thrive in the transition to adulthood.<br>
+                      <strong>Vision:</strong> A world where young people break out of poverty to lead fulfilling, rewarding lives.<br>
+                      <strong>Core Values:</strong> Passion • Integrity • Respect • Innovation • Collaboration<br>
+                      <strong>Programmes:</strong> Adolescent Programme • Livelihood Programme<br>
+                      <strong>Recognition:</strong> Great Place to Work® (6 consecutive years) • Laureus Sport for Good Award
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Finance ─── -->
+        <div id="page-finance" class="page-view">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#DBEAFE;color:#2563EB"><i class="fas fa-rupee-sign"></i></div>
+              <div class="stat-info"><h3>₹28.4Cr</h3><p>Total Budget FY 2025-26</p><div class="trend up"><i class="fas fa-arrow-up"></i> 18% vs last year</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon alert-icon"><i class="fas fa-money-bill-wave"></i></div>
+              <div class="stat-info"><h3>₹19.3Cr</h3><p>Total Expenditure</p><div class="trend up"><i class="fas fa-arrow-up"></i> 68% utilized</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon msg-icon"><i class="fas fa-piggy-bank"></i></div>
+              <div class="stat-info"><h3>₹9.1Cr</h3><p>Balance Remaining</p><div class="trend up"><i class="fas fa-arrow-up"></i> Q4 on track</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon star-icon"><i class="fas fa-hand-holding-heart"></i></div>
+              <div class="stat-info"><h3>₹32.6Cr</h3><p>Total Grants Received</p><div class="trend up"><i class="fas fa-arrow-up"></i> 22% growth</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon people-icon"><i class="fas fa-users-cog"></i></div>
+              <div class="stat-info"><h3>24</h3><p>Active Funders</p><div class="trend up"><i class="fas fa-arrow-up"></i> 3 new Q3</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon chart-icon"><i class="fas fa-percent"></i></div>
+              <div class="stat-info"><h3>91%</h3><p>Programme Cost Ratio</p><div class="trend up"><i class="fas fa-award"></i> Best practice</div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-bar"></i> Monthly Expenditure FY 2025-26</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-finance-monthly"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-pie"></i> Funder Contributions</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-finance-funders"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-layer-group"></i> Budget Allocation by Programme</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-finance-programme"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-line"></i> Cumulative Budget Utilization</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-finance-utilization"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-list-alt"></i> Recent Transactions</h2>
+                <button class="btn btn-sm btn-secondary" onclick="showToast('Exporting transactions...','success')"><i class="fas fa-download"></i> Export</button>
+              </div>
+              <div class="panel-body">
+                <div id="finance-transactions"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-bell"></i> Finance Alerts</h2></div>
+              <div class="panel-body padded" id="finance-alerts"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Students ─── -->
+        <div id="page-students" class="page-view">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#D1FAE5;color:#059669"><i class="fas fa-child"></i></div>
+              <div class="stat-info"><h3>1,20,000</h3><p>Total Beneficiaries</p><div class="trend up"><i class="fas fa-arrow-up"></i> 15% YoY growth</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#EDE9FE;color:#7C3AED"><i class="fas fa-user-graduate"></i></div>
+              <div class="stat-info"><h3>84,500</h3><p>Active Enrolments</p><div class="trend up"><i class="fas fa-arrow-up"></i> 8% this quarter</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon msg-icon"><i class="fas fa-check-double"></i></div>
+              <div class="stat-info"><h3>78%</h3><p>Programme Completion</p><div class="trend up"><i class="fas fa-arrow-up"></i> 6% vs last cycle</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon star-icon"><i class="fas fa-briefcase"></i></div>
+              <div class="stat-info"><h3>72%</h3><p>Employment Rate (Livelihood)</p><div class="trend up"><i class="fas fa-arrow-up"></i> Exceeds target</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon chart-icon"><i class="fas fa-school"></i></div>
+              <div class="stat-info"><h3>1,240</h3><p>Partner Schools</p><div class="trend up"><i class="fas fa-arrow-up"></i> 120 new this year</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon people-icon"><i class="fas fa-map-marked-alt"></i></div>
+              <div class="stat-info"><h3>14</h3><p>States Covered</p><div class="trend up"><i class="fas fa-arrow-up"></i> 2 new in 2025</div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-bar"></i> Enrolments by Region</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-stu-region"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-pie"></i> Programme Breakdown</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-stu-programme"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-line"></i> Yearly Beneficiary Growth</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-stu-growth"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-medal"></i> Completion & Outcome Rates</h2></div>
+              <div class="panel-body"><div class="chart-container" style="height:280px"><canvas id="chart-stu-outcomes"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-map-marker-alt"></i> Field Programme Status</h2>
+                <input type="text" placeholder="Search state..." style="padding:5px 10px;border:1px solid var(--yellow-200);border-radius:6px;font-size:11px">
+              </div>
+              <div class="panel-body">
+                <div id="students-field-table"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-robot"></i> AI Programme Insights</h2></div>
+              <div class="panel-body padded">
+                <div class="ai-summary" style="margin:0">
+                  <div class="ai-summary-title"><i class="fas fa-brain"></i> Impact Analysis</div>
+                  <div class="ai-summary-text">
+                    <strong>Strong performance:</strong> Adolescent Programme shows 82% attendance. Bihar and UP lead in enrolment growth (+24%). Livelihood graduates in Maharashtra have 76% job retention after 6 months.
+                  </div>
+                  <div class="ai-summary-chips">
+                    <span class="ai-chip">Bihar ↑24%</span>
+                    <span class="ai-chip">82% Attendance</span>
+                    <span class="ai-chip">76% Retention</span>
+                    <span class="ai-chip">SDG Aligned</span>
+                  </div>
+                </div>
+                <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px" id="stu-alerts"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Livelihood ─── -->
+        <div id="page-livelihood" class="page-view">
+          <div class="lv-hero">
+            <h2>Livelihood Hub | Tracking Skills and Placement Outcomes</h2>
+            <p>Track youth training pipeline, regional placement performance, and program metrics.</p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-filter"></i> Recent Placements & Placement Funnel</h2></div>
+              <div class="panel-body padded">
+                <div class="lv-funnel" id="lv-funnel"></div>
+                <h4 style="font-size:13px;margin:10px 0 8px">Recent success story</h4>
+                <div class="lv-recent-list" id="lv-recent-list"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-map-marked-alt"></i> Regional Placement Performance</h2></div>
+              <div class="panel-body padded">
+                <div class="lv-map-card">
+                  <svg class="lv-india-map" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="India map showing regional placement performance">
+                    <defs>
+                      <filter id="lvMapShadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="rgba(0,0,0,.12)"/>
+                      </filter>
+                    </defs>
+
+                    <path class="lv-map-outline" d="M155 20 L174 28 L186 41 L199 44 L210 61 L223 75 L232 94 L246 112 L240 128 L229 139 L219 155 L206 172 L194 185 L180 190 L171 183 L163 169 L156 151 L149 137 L138 124 L127 111 L121 97 L114 86 L104 77 L99 63 L108 50 L121 41 L132 31 L144 26 Z"/>
+
+                    <path class="lv-region region-north" d="M132 31 L144 26 L155 20 L174 28 L186 41 L199 44 L191 56 L177 64 L164 71 L150 69 L136 63 L122 56 L114 48 L121 41 Z"/>
+                    <path class="lv-region region-west" d="M114 48 L122 56 L136 63 L150 69 L146 84 L142 97 L138 112 L133 127 L127 141 L120 154 L109 149 L104 136 L100 121 L96 105 L95 91 L99 75 L101 61 Z"/>
+                    <path class="lv-region region-east" d="M191 56 L199 44 L210 61 L223 75 L232 94 L246 112 L240 128 L229 139 L215 138 L206 126 L198 114 L193 102 L188 89 L184 77 Z"/>
+                    <path class="lv-region region-south" d="M146 84 L154 95 L162 109 L169 124 L176 139 L182 155 L188 171 L194 185 L180 190 L171 183 L163 169 L156 151 L149 137 L138 124 L133 127 L127 141 L120 154 L127 164 L135 171 L144 179 L153 187 L161 195 L166 204 L172 210 L178 206 L182 194 L184 182 L179 167 L173 152 L166 136 L158 120 L151 104 Z"/>
+
+                    <path class="lv-map-divider" d="M114 48 L150 69 L191 56"/>
+                    <path class="lv-map-divider" d="M150 69 L146 84 L133 127"/>
+                    <path class="lv-map-divider" d="M191 56 L184 77 L188 89 L198 114 L215 138"/>
+                    <path class="lv-map-divider" d="M133 127 L149 137 L176 139 L215 138"/>
+
+                    <g class="lv-map-label north" transform="translate(167 58)">
+                      <rect x="-26" y="-15" width="52" height="24" rx="12"/>
+                      <text x="0" y="1">North 82%</text>
+                    </g>
+                    <g class="lv-map-label west" transform="translate(106 108)">
+                      <rect x="-24" y="-15" width="48" height="24" rx="12"/>
+                      <text x="0" y="1">West 91%</text>
+                    </g>
+                    <g class="lv-map-label east" transform="translate(223 117)">
+                      <rect x="-22" y="-15" width="45" height="24" rx="12"/>
+                      <text x="0" y="1">East 74%</text>
+                    </g>
+                    <g class="lv-map-label south" transform="translate(168 168)">
+                      <rect x="-24" y="-15" width="48" height="24" rx="12"/>
+                      <text x="0" y="1">South 88%</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="lv-region-bars" id="lv-region-bars"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-sitemap"></i> Youth Skills Pipeline & Employer Partner Update</h2></div>
+              <div class="panel-body padded">
+                <div class="lv-skill-rows" id="lv-skill-rows"></div>
+                <h4 style="font-size:13px;margin:12px 0 8px">New Employer Partners update</h4>
+                <div class="lv-employer-badges">
+                  <span>Mahindra</span><span>Tata Motors</span><span>N3TN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-pie"></i> Livelihood Metrics | Detailed View</h2></div>
+              <div class="panel-body padded">
+                <div class="lv-metric-duo">
+                  <div class="lv-circle-metric"><strong>86%</strong><span>Skills Training Completion</span></div>
+                  <div class="lv-circle-metric"><strong>₹24K</strong><span>Average Initial Salary</span></div>
+                </div>
+                <div class="lv-mini-table">
+                  <div><span>Top Skills in Demand</span><b>Demand</b></div>
+                  <div><span>Consarst</span><b>₹24K</b></div>
+                  <div><span>Manufacturing</span><b>₹24K</b></div>
+                  <div><span>Senertary</span><b>₹6K</b></div>
+                </div>
+                <div class="lv-mini-table" style="margin-top:10px">
+                  <div><span>Employer Feedback Summary</span><b>Score</b></div>
+                  <div><span>Employer A</span><b>4.0</b></div>
+                  <div><span>Employer B</span><b>3.0</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-chart-line"></i> CEO Outcomes Trend (6 Quarters)</h2></div>
+              <div class="panel-body padded">
+                <div class="chart-container" style="height:230px"><canvas id="lv-chart-outcomes"></canvas></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-map"></i> Regional Placement Performance</h2></div>
+              <div class="panel-body padded">
+                <div class="chart-container" style="height:230px"><canvas id="lv-chart-region"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-industry"></i> Sector Demand Mix</h2></div>
+              <div class="panel-body padded">
+                <div class="chart-container" style="height:230px"><canvas id="lv-chart-sector"></canvas></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-wallet"></i> Salary & Retention by Quarter</h2></div>
+              <div class="panel-body padded">
+                <div class="chart-container" style="height:230px"><canvas id="lv-chart-salary"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel-body padded lv-source-note">
+              <strong>Programme Note:</strong> Metrics combine Magic Bus-style livelihood KPIs used for executive review (enrolment, placement, retention, employer demand, salary outcomes) and are visualized for quarterly decision-making.
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: Adolescent ─── -->
+        <div id="page-adolescent" class="page-view">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#D1FAE5;color:#047857"><i class="fas fa-child"></i></div>
+              <div class="stat-info"><h3 id="ad-total-students">52,000</h3><p>Students Enrolled</p><div class="trend up"><i class="fas fa-arrow-up"></i> 9% growth</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#FEF3C7;color:#B45309"><i class="fas fa-calendar-check"></i></div>
+              <div class="stat-info"><h3 id="ad-attendance">88%</h3><p>Average Attendance</p><div class="trend up"><i class="fas fa-arrow-up"></i> +3% this term</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#EDE9FE;color:#7C3AED"><i class="fas fa-heart"></i></div>
+              <div class="stat-info"><h3 id="ad-life-skills">81%</h3><p>Life-Skills Score</p><div class="trend up"><i class="fas fa-arrow-up"></i> Strong cohort progress</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#DBEAFE;color:#2563EB"><i class="fas fa-school"></i></div>
+              <div class="stat-info"><h3 id="ad-schools">1,240</h3><p>Partner Schools</p><div class="trend up"><i class="fas fa-arrow-up"></i> 120 added this FY</div></div>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-book-open"></i> Learning & Wellbeing Indicators</h2></div>
+              <div class="panel-body padded">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px">
+                  <div style="padding:12px;border:1px solid var(--yellow-200);border-radius:10px;background:#fff"><strong>Math Proficiency</strong><div style="font-size:28px;font-weight:800;margin-top:6px">76%</div></div>
+                  <div style="padding:12px;border:1px solid var(--yellow-200);border-radius:10px;background:#fff"><strong>Science Proficiency</strong><div style="font-size:28px;font-weight:800;margin-top:6px">82%</div></div>
+                  <div style="padding:12px;border:1px solid var(--yellow-200);border-radius:10px;background:#fff"><strong>English Proficiency</strong><div style="font-size:28px;font-weight:800;margin-top:6px">79%</div></div>
+                  <div style="padding:12px;border:1px solid var(--yellow-200);border-radius:10px;background:#fff"><strong>Safety Confidence</strong><div style="font-size:28px;font-weight:800;margin-top:6px">84%</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2><i class="fas fa-flag"></i> Adolescent Priority Alerts</h2></div>
+              <div class="panel-body padded" id="ad-priority-alerts"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /page-container -->
+    </main>
+  </div><!-- /app-shell -->
+
+  <!-- ─── Magic AI Floating Bar + Full-screen Overlay ─── -->
+  <div class="magicai-root" id="magicai-root">
+
+    <!-- ══ BAR: collapsed state ══ -->
+    <div class="magicai-bar-content" id="magicai-bar-content" onclick="openMagicAI()">
+      <div class="magicai-bar-logo">
+        <img src="magic-bus-logo.png" alt="Magic Bus logo" />
+      </div>
+      <span class="magicai-bar-brand">Magic AI</span>
+      <div class="magicai-bar-divider"></div>
+      <div class="magicai-bar-field">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span>Ask Magic AI anything about Magic Bus...</span>
+      </div>
+      <button class="magicai-bar-open-btn" onclick="event.stopPropagation();openMagicAI()">
+        <i class="fas fa-chevron-up"></i>
+      </button>
+    </div>
+
+    <!-- ══ FULLSCREEN: expanded state ══ -->
+    <div class="magicai-screen-content" id="magicai-screen-content">
+
+      <!-- Left Sidebar -->
+      <aside class="mai-sidebar">
+        <div class="mai-sidebar-header">
+          <img class="mai-sidebar-logo" src="magic-bus-logo.png" alt="Magic Bus logo" />
+          <span class="mai-brand-name">Magic AI</span>
+        </div>
+
+        <button class="mai-new-chat-btn" onclick="clearMagicAI()">
+          <i class="fas fa-plus"></i> New Chat
+        </button>
+
+        <div class="mai-sidebar-section">
+          <div class="mai-sidebar-label">Recent Searches</div>
+          <div class="mai-recent-list" id="mai-recent-list"></div>
+        </div>
+
+        <div class="mai-sidebar-section">
+          <div class="mai-sidebar-label">Recent DB Updates</div>
+          <div class="mai-db-list" id="mai-db-list"></div>
+        </div>
+
+        <div class="mai-sidebar-user" id="mai-sidebar-user">
+          <div class="mai-user-avatar">JR</div>
+          <div class="mai-user-info">
+            <div class="mai-user-name">Jayant Rastogi</div>
+            <div class="mai-user-role">Chief Executive Officer</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="mai-main">
+        <!-- Top bar -->
+        <div class="mai-topbar">
+          <div class="mai-topbar-left">
+            <span class="mai-topbar-brand">Magic Bus Intelligence</span>
+            <span class="mai-status-pill" id="mai-status-pill">
+              <i class="fas fa-circle" style="font-size:6px;color:#4ade80;margin-right:5px"></i>
+              AI Orchestrator active – waiting for prompt
+            </span>
+          </div>
+          <div class="mai-topbar-right">
+            <span class="mai-fy-badge">FY 2024-25</span>
+            <span class="mai-date-badge" id="mai-date"></span>
+            <button class="mai-close-btn" onclick="closeMagicAI()"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+
+        <!-- Body (welcome + messages) -->
+        <div class="mai-body">
+          <!-- Welcome state -->
+          <div class="mai-welcome" id="mai-welcome">
+            <img class="mai-welcome-logo" src="magic-bus-logo.png" alt="Magic Bus logo" />
+            <h2 class="mai-welcome-title">What can I help you with today?</h2>
+            <p class="mai-welcome-sub">The orchestrator reads the prompt, routes it to the right agent, and can combine agents when the task needs multiple workflows.</p>
+
+            <div class="mai-agents-block">
+              <div class="mai-agents-demo-label">Investor Demo Modes</div>
+              <div class="mai-agents-row" id="mai-agents-row">
+                <div class="mai-agent-card selected" data-agent="auto" onclick="selectMaiAgent(this)">
+                  <div class="mai-agent-num">AO</div>
+                  <div class="mai-agent-title">Auto Orchestrator</div>
+                  <div class="mai-agent-desc">Reads the prompt, picks the right agent, and can combine agents when the workflow needs more than one.</div>
+                </div>
+                <div class="mai-agent-card" data-agent="finance" onclick="selectMaiAgent(this)">
+                  <div class="mai-agent-num">01</div>
+                  <div class="mai-agent-title">Financial Agent</div>
+                  <div class="mai-agent-desc">Budgets, funders, reports, and finance intelligence.</div>
+                </div>
+                <div class="mai-agent-card" data-agent="student" onclick="selectMaiAgent(this)">
+                  <div class="mai-agent-num">02</div>
+                  <div class="mai-agent-title">Student Agent</div>
+                  <div class="mai-agent-desc">Student progress, scholarship risk, and outcomes.</div>
+                </div>
+                <div class="mai-agent-card" data-agent="email" onclick="selectMaiAgent(this)">
+                  <div class="mai-agent-num">03</div>
+                  <div class="mai-agent-title">Email Agent</div>
+                  <div class="mai-agent-desc">Ready-to-send drafts for donors, vendors, and teams.</div>
+                </div>
+                <div class="mai-agent-card" data-agent="meeting" onclick="selectMaiAgent(this)">
+                  <div class="mai-agent-num">04</div>
+                  <div class="mai-agent-title">Meeting Agent</div>
+                  <div class="mai-agent-desc">Agendas, action items, and executive briefings.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mai-suggestion-row">
+              <button class="mai-chip" onclick="sendMaiSuggestion('Give me a finance summary and budget utilization for FY 2025-26')">Give me a finance summary an...</button>
+              <button class="mai-chip" onclick="sendMaiSuggestion('Show balance sheet as at 31 March 2024 vs 31 March 2023')">Show balance sheet as at 31...</button>
+              <button class="mai-chip" onclick="sendMaiSuggestion('Show students at risk and programme completion rates by region')">Show students at risk and pr...</button>
+              <button class="mai-chip" onclick="sendMaiSuggestion('Create an investor meeting agenda for April 2026 board review')">Create an investor meeting a...</button>
+              <button class="mai-chip" onclick="sendMaiSuggestion('Review scholarship risk and livelihood programme outcomes')">Review scholarship risk and ...</button>
+            </div>
+          </div>
+
+          <!-- Messages state -->
+          <div class="mai-messages" id="mai-messages"></div>
+        </div>
+
+        <!-- Input bar -->
+        <div class="mai-input-bar">
+          <div class="mai-input-inner">
+            <div class="mai-agent-pill">
+              <span class="mai-agent-pill-label">AGENT</span>
+              <select id="mai-agent-select" onchange="updateMaiAgentStatus()">
+                <option value="auto">Auto Orchestrator</option>
+                <option value="finance">Financial Agent</option>
+                <option value="student">Student Agent</option>
+                <option value="email">Email Agent</option>
+                <option value="meeting">Meeting Agent</option>
+              </select>
+            </div>
+            <textarea id="mai-input" rows="1" placeholder="Describe what you need and the orchestrator will choose the right agent..." onkeydown="maiKeyDown(event)" oninput="maiAutoResize(this)"></textarea>
+            <button class="mai-send-btn" onclick="sendMagicAIMessage()">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="mai-input-hint">Press Enter to send, Shift+Enter for new line. Auto lets the orchestrator choose the best agent from the prompt.</div>
+        </div>
+      </div><!-- /mai-main -->
+
+    </div><!-- /magicai-screen-content -->
+  </div><!-- /magicai-root -->
+
+  <!-- ─── Compose Modal ─── -->
+  <div class="modal-overlay" id="compose-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-pen" style="color:var(--orange-500);margin-right:8px"></i> Compose Email</h3>
+        <button class="btn btn-ghost" onclick="closeCompose()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>To</label>
+          <select id="compose-to"></select>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Enter subject...">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select>
+            <option>Programme Update</option>
+            <option>Board Communication</option>
+            <option>Finance & Budget</option>
+            <option>HR & Admin</option>
+            <option>Field Operations</option>
+            <option>Partnerships & CSR</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select>
+            <option>Normal</option>
+            <option>High</option>
+            <option>Urgent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Compose your message..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-sm btn-ghost"><i class="fas fa-paperclip"></i> Attach</button>
+          <button class="btn btn-sm btn-ghost"><i class="fas fa-robot"></i> AI Draft</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeCompose()">Cancel</button>
+        <button class="btn btn-primary" onclick="sendCompose()"><i class="fas fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ─── Command Palette ─── -->
+  <div class="cmd-overlay" id="cmd-overlay">
+    <div class="cmd-palette">
+      <div class="cmd-input-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Search commands, people, emails...">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><span class="kbd">&uarr;</span> <span class="kbd">&darr;</span> Navigate</span>
+        <span><span class="kbd">&crarr;</span> Select</span>
+        <span><span class="kbd">ESC</span> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Notification Overlay ─── -->
+  <div class="notif-overlay" id="notif-overlay"></div>
+
+  <!-- ─── Notification Drawer ─── -->
+  <div class="notif-drawer" id="notif-drawer">
+    <div class="notif-drawer-header">
+      <h3><i class="fas fa-bell" style="color:var(--orange-500)"></i> Notifications <span class="notif-count">4</span></h3>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="markAllNotifRead()"><i class="fas fa-check-double"></i> Mark all read</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeNotifications()"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div class="notif-drawer-tabs">
+      <button class="notif-drawer-tab active" data-filter="all" onclick="setNotifFilter('all')">All</button>
+      <button class="notif-drawer-tab" data-filter="unread" onclick="setNotifFilter('unread')">Unread</button>
+      <button class="notif-drawer-tab" data-filter="mail" onclick="setNotifFilter('mail')">Mail</button>
+      <button class="notif-drawer-tab" data-filter="task" onclick="setNotifFilter('task')">Tasks</button>
+    </div>
+    <div class="notif-list" id="notif-list"></div>
+  </div>
+
+  <!-- ─── Person Detail Modal ─── -->
+  <div class="person-modal-overlay" id="person-modal-overlay">
+    <div class="person-modal">
+      <div class="person-modal-cover">
+        <div class="person-modal-avatar"></div>
+      </div>
+      <div class="person-modal-body"></div>
+      <div class="person-modal-actions">
+        <button class="btn btn-primary btn-sm" onclick="closePersonDetail(); openCompose()"><i class="fas fa-envelope"></i> Send Email</button>
+        <button class="btn btn-secondary btn-sm" onclick="closePersonDetail(); navigateTo('messages')"><i class="fas fa-comment"></i> Message</button>
+        <button class="btn btn-ghost btn-sm" onclick="closePersonDetail()"><i class="fas fa-times"></i> Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Keyboard Shortcuts Modal ─── -->
+  <div class="person-modal-overlay" id="shortcuts-overlay" style="z-index:3500">
+    <div class="shortcuts-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-keyboard" style="color:var(--orange-500);margin-right:8px"></i> Keyboard Shortcuts</h3>
+        <button class="btn btn-ghost" onclick="closeShortcutsModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div style="padding:8px 0">
+        <div class="shortcuts-grid">
+          <div class="shortcut-item"><span>Command Palette</span><span class="kbd">Ctrl+K</span></div>
+          <div class="shortcut-item"><span>Search</span><span class="kbd">/</span></div>
+          <div class="shortcut-item"><span>Compose Email</span><span class="kbd">C</span></div>
+          <div class="shortcut-item"><span>Notifications</span><span class="kbd">N</span></div>
+          <div class="shortcut-item"><span>Dashboard</span><span class="kbd">1</span></div>
+          <div class="shortcut-item"><span>Mail Centre</span><span class="kbd">2</span></div>
+          <div class="shortcut-item"><span>Messages</span><span class="kbd">3</span></div>
+          <div class="shortcut-item"><span>Analytics</span><span class="kbd">4</span></div>
+          <div class="shortcut-item"><span>People</span><span class="kbd">5</span></div>
+          <div class="shortcut-item"><span>Task Board</span><span class="kbd">6</span></div>
+          <div class="shortcut-item"><span>Toggle Dark Mode</span><span class="kbd">D</span></div>
+          <div class="shortcut-item"><span>Toggle Sidebar</span><span class="kbd">[</span></div>
+          <div class="shortcut-item"><span>Show Shortcuts</span><span class="kbd">?</span></div>
+          <div class="shortcut-item"><span>Close Modal</span><span class="kbd">ESC</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FAB & Quick Actions ─── -->
+  <div class="fab-menu" id="fab-menu">
+    <div class="fab-menu-item" style="animation-delay:.05s">
+      <span class="fab-label">Compose Email</span>
+      <button class="fab-btn" style="background:#3B82F6" onclick="toggleFab(); openCompose()"><i class="fas fa-pen"></i></button>
+    </div>
+    <div class="fab-menu-item" style="animation-delay:.1s">
+      <span class="fab-label">Add Task</span>
+      <button class="fab-btn" style="background:#10B981" onclick="toggleFab(); addNewTask()"><i class="fas fa-plus"></i></button>
+    </div>
+    <div class="fab-menu-item" style="animation-delay:.15s">
+      <span class="fab-label">AI Analysis</span>
+      <button class="fab-btn" style="background:#8B5CF6" onclick="toggleFab(); showToast('AI analyzing workspace...'); setTimeout(()=>showToast('Analysis complete!','success'),2000)"><i class="fas fa-robot"></i></button>
+    </div>
+    <div class="fab-menu-item" style="animation-delay:.2s">
+      <span class="fab-label">Export Data</span>
+      <button class="fab-btn" style="background:var(--orange-500)" onclick="toggleFab(); exportData()"><i class="fas fa-download"></i></button>
+    </div>
+  </div>
+  <button class="fab" onclick="toggleFab()"><i class="fas fa-plus"></i></button>
+
+  <script src="js/app.js"></script>
+  <script src="js/enhanced.js"></script>
+  <script src="js/ai-viz.js"></script>
+  <script>
+    // Extra interactivity: people search filter
+    function filterPeople(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('.person-card').forEach(card => {
+        const name = card.querySelector('h4').textContent.toLowerCase();
+        const role = card.querySelector('.person-role').textContent.toLowerCase();
+        const dept = card.querySelector('.person-dept').textContent.toLowerCase();
+        card.style.display = (name.includes(q) || role.includes(q) || dept.includes(q)) ? '' : 'none';
+      });
+    }
+
+    // Add new task to workspace
+    function addNewTask() {
+      const title = prompt('Enter task title:');
+      if (title) {
+        state.tasks.push({
+          title: title,
+          assignee: ALL_PEOPLE[Math.floor(Math.random()*ALL_PEOPLE.length)].name,
+          priority: 'medium',
+          status: 'todo'
+        });
+        renderWorkspace();
+        showToast('Task added!', 'success');
+      }
+    }
+  </script>
+</body>
+</html>
